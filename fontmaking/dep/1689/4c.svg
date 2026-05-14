@@ -1,0 +1,16 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 20010904//EN"
+ "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
+<svg version="1.0" xmlns="http://www.w3.org/2000/svg"
+ width="28.000000pt" height="91.000000pt" viewBox="0 0 28.000000 91.000000"
+ preserveAspectRatio="xMidYMid meet">
+<metadata>
+Created by potrace 1.16, written by Peter Selinger 2001-2019
+</metadata>
+<g transform="translate(0.000000,91.000000) scale(0.100000,-0.100000)"
+fill="#000000" stroke="none">
+<path d="M37 503 c-3 -10 -4 -47 -2 -81 2 -44 -3 -81 -16 -117 -29 -84 -27
+-86 110 -79 64 4 124 11 134 16 19 10 23 33 6 44 -13 8 -112 7 -151 -2 l-28
+-5 6 93 c4 67 2 100 -8 118 -17 30 -44 38 -51 13z"/>
+</g>
+</svg>

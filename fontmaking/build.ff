@@ -1,0 +1,40 @@
+#!fontforge -script
+
+New()
+SetFontNames("NIST_1689","NIST_1689","NIST 1689")
+ScaleToEm(1000,800)
+SetOS2Value("TypoAscent",800)
+SetOS2Value("TypoDescent",-200)
+SetOS2Value("WinAscent",800)
+SetOS2Value("WinDescent",200)
+
+Print("Importing glyphs...")
+
+# helper: import SVG if it exists
+procedure ImportIfExists(code, filename)
+    if (FileExists(filename))
+        Select(code)
+        Clear()
+        Import(filename)
+        SetWidth(1000)
+        Simplify()
+        CorrectDirection()
+    endif
+endprocedure
+
+# digits 0–9
+i = 0
+while (i <= 9)
+    ImportIfExists(48 + i, "1689/" + i + ".svg")
+    i += 1
+endloop
+
+# uppercase A–Z
+i = 0
+while (i < 26)
+    ImportIfExists(65 + i, "1689/" + Char(i + 65) + ".svg")
+    i += 1
+endloop
+
+Generate("NIST_1689.otf")
+Quit()

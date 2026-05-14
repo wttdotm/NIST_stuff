@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIST Stuff</title>
+    <style>
+    @font-face {
+        font-family: 'MNIST Complete';
+        src: url('fontmaking/MNIST_combined/MNIST_Complete.ttc') format('truetype-collection');
+        font-weight: normal;
+        font-style: normal;
+    }
+
+    body {
+        font-family: 'MNIST Complete', Arial, sans-serif;
+    }
+    </style>
+    <script>
+
+        let completeFonts = ["MNIST-1000.otf",
+            "MNIST-1034.otf",
+            "MNIST-107.otf",
+            "MNIST-112.otf",
+            "MNIST-1196.otf",
+            "MNIST-139.otf",
+            "MNIST-1471.otf",
+            "MNIST-15.otf",
+            "MNIST-1534.otf",
+            "MNIST-1559.otf",
+            "MNIST-158.otf",
+            "MNIST-1583.otf",
+            "MNIST-160.otf",
+            "MNIST-1689.otf",
+            "MNIST-1691.otf",
+            "MNIST-1702.otf",
+            "MNIST-1801.otf",
+            "MNIST-185.otf",
+            "MNIST-189.otf",
+            "MNIST-1942.otf",
+            "MNIST-196.otf",
+            "MNIST-1993.otf",
+            "MNIST-2000.otf",
+            "MNIST-204.otf",
+            "MNIST-2052.otf",
+            "MNIST-210.otf",
+            "MNIST-2129.otf",
+            "MNIST-2226.otf",
+            "MNIST-226.otf",
+            "MNIST-2406.otf",
+            "MNIST-241.otf",
+            "MNIST-248.otf",
+            "MNIST-25.otf",
+            "MNIST-283.otf",
+            "MNIST-309.otf",
+            "MNIST-310.otf",
+            "MNIST-3150.otf",
+            "MNIST-3225.otf",
+            "MNIST-3229.otf",
+            "MNIST-3264.otf",
+            "MNIST-329.otf",
+            "MNIST-335.otf",
+            "MNIST-336.otf",
+            "MNIST-3437.otf",
+            "MNIST-345.otf",
+            "MNIST-352.otf",
+            "MNIST-353.otf",
+            "MNIST-358.otf",
+            "MNIST-3611.otf",
+            "MNIST-3621.otf",
+            "MNIST-3668.otf",
+            "MNIST-367.otf",
+            "MNIST-3674.otf",
+            "MNIST-3772.otf",
+            "MNIST-3832.otf",
+            "MNIST-3993.otf",
+            "MNIST-401.otf",
+            "MNIST-4078.otf",
+            "MNIST-413.otf",
+            "MNIST-431.otf",
+            "MNIST-451.otf",
+            "MNIST-454.otf",
+            "MNIST-483.otf",
+            "MNIST-487.otf",
+            "MNIST-489.otf",
+            "MNIST-506.otf",
+            "MNIST-514.otf",
+            "MNIST-519.otf",
+            "MNIST-527.otf",
+            "MNIST-534.otf",
+            "MNIST-545.otf",
+            "MNIST-547.otf",
+            "MNIST-550.otf",
+            "MNIST-554.otf",
+            "MNIST-575.otf",
+            "MNIST-584.otf",
+            "MNIST-588.otf",
+            "MNIST-593.otf",
+            "MNIST-6.otf",
+            "MNIST-604.otf",
+            "MNIST-605.otf",
+            "MNIST-609.otf",
+            "MNIST-615.otf",
+            "MNIST-62.otf",
+            "MNIST-622.otf",
+            "MNIST-631.otf",
+            "MNIST-640.otf",
+            "MNIST-643.otf",
+            "MNIST-648.otf",
+            "MNIST-66.otf",
+            "MNIST-661.otf",
+            "MNIST-697.otf",
+            "MNIST-698.otf",
+            "MNIST-70.otf",
+            "MNIST-701.otf",
+            "MNIST-709.otf",
+            "MNIST-726.otf",
+            "MNIST-770.otf",
+            "MNIST-774.otf",
+            "MNIST-781.otf",
+            "MNIST-792.otf",
+            "MNIST-8.otf",
+            "MNIST-804.otf",
+            "MNIST-806.otf",
+            "MNIST-811.otf",
+            "MNIST-821.otf",
+            "MNIST-831.otf",
+            "MNIST-839.otf",
+            "MNIST-840.otf",
+            "MNIST-852.otf",
+            "MNIST-862.otf",
+            "MNIST-876.otf",
+            "MNIST-877.otf",
+            "MNIST-91.otf",
+            "MNIST-913.otf",
+            "MNIST-944.otf",
+            "MNIST-950.otf",
+            "MNIST-96.otf",
+            "MNIST-962.otf",
+            "MNIST-988.otf",
+            "MNIST-989.otf",
+            "MNIST-997.otf"]
+        let completeFontReferences = completeFonts.map(font => {
+            let newFontFace = new FontFace(font, `url(fontmaking/MNIST_combined/${font})`, {
+                style: 'normal',
+                weight: 'normal',
+                display: 'swap'
+            })
+            newFontFace.load().then(() => {
+                document.fonts.add(newFontFace)
+            })
+            return newFontFace
+        })
+        console.log(completeFontReferences)
+        let scriptLineIndex = 0;
+        let scriptCharacterIndex = 0;
+        let script = ["This is the first font in the collection.",
+            "This is the second font in the collection.",
+            "This is the third font in the collection.",
+            "This is the fourth font in the collection.",
+            "This is the fifth font in the collection.",
+            "This is the sixth font in the collection.",
+            "This is the seventh font in the collection.",
+            "This is the eighth font in the collection.",
+            "This is the ninth font in the collection.",
+        ]
+
+        script = ["When I realized that the source material was only 3500 pages, I immediately thought to myself that it was human readable. Or at least human scannable.",
+        "And so I spent an hour tapping through their image previews, looking for any marginalia.", 
+        "Expressions of humanity -- what they chose to write in a sea of what they were told to.",
+        "I found complaints",
+        "I found drawings",
+        "And I found two names."]
+    </script>
+</head>
+<body>
+    <h1 id="title">MNIST Lecture Performance</h1>
+    <div id="script-container"></div>
+    <script>
+        let scriptContainer = document.getElementById("script-container");
+        scriptContainer.style.fontFamily = completeFontReferences[scriptLineIndex].family;
+        scriptContainer.style.fontSize = "80px";
+        document.addEventListener("keydown", (event) => {
+            if (scriptCharacterIndex >= script[scriptLineIndex].length + 3) {
+                scriptLineIndex++;
+                scriptCharacterIndex = 0;
+                scriptContainer.innerHTML = "";
+                scriptContainer.style.fontFamily = completeFontReferences[scriptLineIndex].family;
+                scriptContainer.style.fontSize = "70px";
+                if (scriptLineIndex >= script.length) {
+                    scriptLineIndex = 0;
+                    scriptCharacterIndex = 0;
+                }
+            }
+            scriptContainer.innerHTML += script[scriptLineIndex][scriptCharacterIndex] || "";
+            scriptCharacterIndex++;
+        })
+        // document.addEventListener("keydown", (event) => {
+        //     let listOfPTags = document.getElementsByTagName("p");
+        //     if (listOfPTags.length <= scriptLineIndex) {
+        //         let newPTag = document.createElement("p");
+        //         newPTag.style.fontFamily = completeFontReferences[scriptLineIndex].family;
+        //         newPTag.style.fontSize = "50px";
+        //         document.body.appendChild(newPTag);
+        //         newPTag.innerHTML = "";
+        //         listOfPTags.push(newPTag);
+        //     }
+        //     // console.log(listOfPTags);
+        //     listOfPTags[scriptLineIndex].innerHTML+=script[scriptLineIndex][scriptCharacterIndex];
+        //     scriptCharacterIndex++;
+        //     if (scriptCharacterIndex >= script[scriptLineIndex].length) {
+        //         scriptCharacterIndex = 0;
+        //         scriptLineIndex++;
+        //         if (scriptLineIndex >= script.length) {
+        //             scriptLineIndex = 0;
+        //         }
+        //     }
+        // })
+    </script>
+</body>
+</html>
